@@ -31,11 +31,29 @@ exactly 0 or 1 and is badly wrong when it's wrong. Default to sigmoid.
 
 ![report](heart_report_sigmoid.png)
 
+## Predict for one patient
+
+```bash
+python3 predict.py                        # prompts for each of the 13 fields
+python3 predict.py --age 63 --sex 1 ...   # or pass all 13 as flags
+```
+
+```
+  risk score        68.7%
+  threshold         24%  (tuned to catch 90% of sick patients)
+  verdict           DISEASE LIKELY
+```
+
+First run trains and caches `model.pkl` (~5s); later runs load it instantly.
+Delete that file to retrain. Each field is range-checked, and the interactive
+mode re-asks on a bad entry.
+
 ## Usage
 
 ```bash
 pip install -r requirements.txt
 
+python3 predict.py                         # predict for one patient
 python3 heart_ml.py heart.csv              # baseline: logistic regression vs random forest
 python3 tune_plots.py heart.csv sigmoid    # tune + calibrate + write heart_report.png
 python3 compare_cv.py heart.csv            # nested CV comparison of the three methods (~20s)
@@ -57,6 +75,7 @@ missed. Edit `RECALL_TARGET` at the top of the file to shift the trade-off.
 | File | Purpose |
 |---|---|
 | `heart.csv` | the dataset, 303 rows |
+| `predict.py` | **predict for a single patient** (prompts or flags) |
 | `heart_ml.py` | baseline models |
 | `tune_plots.py` | hyperparameter + calibration + threshold tuning, 6-panel report |
 | `compare_cv.py` | nested repeated CV comparing calibration methods |
@@ -71,6 +90,9 @@ clinically valid. Known limits:
   out-of-sample.
 - The tuned `C` varied across folds (median 0.0028, 5 distinct values over 25
   folds) — it is not a stable value.
+- `predict.py` trains on all 303 rows, so its own threshold is picked
+  out-of-fold but its reported accuracy comes from the tables above, not from
+  a fresh holdout.
 - Calibration is fitted on ~240 rows; treat the probabilities as well-ordered
   risk scores, not as trustworthy absolute percentages.
 
