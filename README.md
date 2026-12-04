@@ -31,7 +31,21 @@ exactly 0 or 1 and is badly wrong when it's wrong. Default to sigmoid.
 
 ![report](heart_report_sigmoid.png)
 
-## Predict for one patient
+## Run it in Google Colab
+
+`heart_disease_colab.ipynb` is the whole project in one notebook — it pulls the
+data from Hugging Face, so there is nothing to upload and nothing to install.
+
+1. Go to [colab.research.google.com](https://colab.research.google.com)
+2. **File → Upload notebook** → pick `heart_disease_colab.ipynb`
+3. **Runtime → Run all** (~10 seconds, CPU runtime is fine)
+4. Use the sliders and dropdowns in the *Predict for one patient* cell — the
+   prediction re-runs as you change them
+
+To open it straight from this repo instead (**File → Open notebook → GitHub**),
+authorise Colab for private repos first, since this repo is private.
+
+## Predict for one patient (local)
 
 ```bash
 python3 predict.py                        # prompts for each of the 13 fields
@@ -75,7 +89,8 @@ missed. Edit `RECALL_TARGET` at the top of the file to shift the trade-off.
 | File | Purpose |
 |---|---|
 | `heart.csv` | the dataset, 303 rows |
-| `predict.py` | **predict for a single patient** (prompts or flags) |
+| `heart_disease_colab.ipynb` | **the whole project as one Colab notebook** |
+| `predict.py` | predict for a single patient locally (prompts or flags) |
 | `heart_ml.py` | baseline models |
 | `tune_plots.py` | hyperparameter + calibration + threshold tuning, 6-panel report |
 | `compare_cv.py` | nested repeated CV comparing calibration methods |

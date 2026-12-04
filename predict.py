@@ -1,3 +1,6 @@
+"""
+python3 predict.py --age 63 --sex 1 --cp 4 --trestbps 145 --chol 233 --fbs 1 --restecg 2 --thalach 150 --exang 0 --oldpeak 2.3 --slope 3 --ca 0 --thal reversible
+"""
 """Predict heart disease risk for one patient.
 
     python3 predict.py                       # prompts for each field
